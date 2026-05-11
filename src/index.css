@@ -1,0 +1,67 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Playfair Display", serif;
+  
+  --color-primary-orange: #D9480F;
+  --color-accent-yellow: #FFC300;
+  --color-warm-bg: #FCF8F3;
+  --color-dark-header: #331004;
+  --color-dark-text: #432818;
+  --color-muted-text: #6F4E37;
+  --color-border: #E5E1DA;
+  --color-success: #2D6A4F;
+
+  --animate-ticker: ticker 30s linear infinite;
+
+  @keyframes ticker {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+}
+
+@layer utilities {
+  .custom-scrollbar::-webkit-scrollbar {
+    height: 6px;
+    width: 6px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    @apply bg-dark-header/20 rounded-full;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    @apply bg-dark-header/40;
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-warm-bg text-dark-text font-sans antialiased;
+  }
+  h1, h2, h3, h4 {
+    @apply font-serif;
+  }
+}
+
+.food-card {
+  @apply bg-white rounded-2xl border border-border overflow-hidden hover:shadow-xl transition-all duration-300;
+}
+
+.primary-btn {
+  @apply bg-primary-orange hover:bg-orange-700 text-white font-semibold px-6 py-3 rounded-full transition-all active:scale-95;
+}
+
+.secondary-btn {
+  @apply border-2 border-primary-orange text-primary-orange hover:bg-primary-orange hover:text-white font-semibold px-6 py-3 rounded-full transition-all;
+}
+
+.category-tag {
+  @apply px-4 py-2 rounded-full bg-accent-yellow/10 text-primary-orange text-sm font-bold border border-accent-yellow/20;
+}
